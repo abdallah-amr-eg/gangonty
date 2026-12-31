@@ -5401,3 +5401,13 @@ body {
   animation: none;
 }
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
+
+/* letter body: the written letter inside the envelope */
+.is-open .xg-paper{max-height:min(1400px,72vh);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:24px 20px 28px;scrollbar-width:thin}
+.xg-letter-body{margin:0;padding:0}
+.xg-letter-p{margin:0 0 14px;font-size:16px;line-height:2.05;text-align:right;direction:rtl;unicode-bidi:plaintext;color:#2b2420;overflow-wrap:break-word}
+.xg-letter-body>.xg-letter-p:last-child{margin-bottom:0}
+.xg-sign{display:inline-block;font-size:18px;font-weight:700;color:#b3373f;border-bottom:1px dashed #cfc0a3;padding:0 6px 6px}
+.xg-paper::-webkit-scrollbar{width:6px}
+.xg-paper::-webkit-scrollbar-thumb{background:rgba(179,55,63,.35);border-radius:3px}
+.xg-paper::-webkit-scrollbar-track{background:transparent}
