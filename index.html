@@ -384,4 +384,49 @@ configuration.host=location.origin+location.pathname.replace(/[^\/]*$/,'');confi
  void loadStyles().then(loadScript).catch(() => send('load-failed', null));
  send('handshake', null);
  if (!nativeHost) send('modal-viewport', null);
-})();</script></body></html>
+})();</script><script>
+(function () {
+  var HEARTS = 14, SPARKS = 9;
+  var heartSVG = '<svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 29S0 18.6 0 9.6C0 4.3 4.2 0 9.4 0 12.4 0 15 1.5 16 3.6 17 1.5 19.6 0 22.6 0 27.8 0 32 4.3 32 9.6 32 18.6 16 29 16 29Z"/></svg>';
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function build() {
+    var stage = document.querySelector('#root .xg');
+    if (!stage) return false;
+    if (stage.querySelector('.xg-hearts')) return true;
+    var layer = document.createElement('div');
+    layer.className = 'xg-hearts';
+    layer.setAttribute('aria-hidden', 'true');
+    var i, el, size;
+    for (i = 0; i < HEARTS; i++) {
+      el = document.createElement('span');
+      el.className = 'xg-heart' + (i % 4 === 0 ? ' is-gold' : '');
+      size = rnd(9, 20);
+      el.style.left = rnd(2, 95).toFixed(2) + '%';
+      el.style.width = size.toFixed(1) + 'px';
+      el.style.height = (size * 0.92).toFixed(1) + 'px';
+      el.style.animationDuration = rnd(15, 27).toFixed(2) + 's';
+      el.style.animationDelay = (-rnd(0, 22)).toFixed(2) + 's';
+      el.innerHTML = heartSVG;
+      layer.appendChild(el);
+    }
+    for (i = 0; i < SPARKS; i++) {
+      el = document.createElement('span');
+      el.className = 'xg-spark';
+      el.style.left = rnd(4, 94).toFixed(2) + '%';
+      el.style.top = rnd(8, 88).toFixed(2) + '%';
+      el.style.animationDelay = rnd(0, 5).toFixed(2) + 's';
+      el.style.animationDuration = rnd(3.6, 7).toFixed(2) + 's';
+      layer.appendChild(el);
+    }
+    stage.appendChild(layer);
+    return true;
+  }
+  var tries = 0;
+  var timer = setInterval(function () { if (build() || ++tries > 60) clearInterval(timer); }, 200);
+  var root = document.getElementById('root');
+  if (root && window.MutationObserver) {
+    new MutationObserver(function () { if (!document.querySelector('.xg-hearts')) build(); }).observe(root, { childList: true, subtree: true });
+  }
+})();
+</script>
+</body></html>

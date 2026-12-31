@@ -5411,3 +5411,19 @@ body {
 .xg-paper::-webkit-scrollbar{width:6px}
 .xg-paper::-webkit-scrollbar-thumb{background:rgba(179,55,63,.35);border-radius:3px}
 .xg-paper::-webkit-scrollbar-track{background:transparent}
+
+/* floating hearts + sparkle (decoration layer sits behind every scene) */
+.xg-hearts{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.xg-heart{position:absolute;bottom:-6%;display:block;color:#b3373f;opacity:0;animation-name:xg-rise;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform,opacity}
+.xg-heart svg{display:block;width:100%;height:100%;fill:currentColor}
+.xg-heart.is-gold{color:#e8c07a}
+.xg-spark{position:absolute;display:block;width:3px;height:3px;border-radius:50%;background:#f3d9a4;opacity:0;box-shadow:0 0 6px rgba(243,217,164,.75);animation-name:xg-twinkle;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+@keyframes xg-rise{
+  0%{transform:translate3d(0,0,0) rotate(-8deg) scale(.9);opacity:0}
+  10%{opacity:.42}
+  50%{transform:translate3d(16px,-52vh,0) rotate(10deg) scale(1)}
+  85%{opacity:.32}
+  100%{transform:translate3d(-10px,-108vh,0) rotate(-6deg) scale(.92);opacity:0}
+}
+@keyframes xg-twinkle{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.8;transform:scale(1.1)}}
+@media (prefers-reduced-motion: reduce){.xg-heart,.xg-spark{animation:none;opacity:.16}}
